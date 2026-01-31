@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Holi Celebration</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100vh;
+            font-family: sans-serif;
+            color: #fff;
+        }
+
+        #landing {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #ff4d4d, #ffaa00, #ffff66, #66ff66, #66aaff, #aa66ff, #ff66cc);
+            background-size: 400% 400%;
+            animation: rainbow-gradient 18s ease infinite, zoom-in-out 6s ease-in-out infinite;
+            text-align: center;
+            transition: opacity 1.2s ease;
+            z-index: 2;
+        }
+
+        #landing h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 12px rgba(255,255,255,0.9);
+        }
+
+        #reveal {
+            padding: 14px 36px;
+            font-size: 1.3rem;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 0 18px #ff66cc, 0 0 28px #66aaff;
+            animation: neon-glow 2.5s ease-in-out infinite alternate;
+        }
+
+        #reveal:hover { transform: scale(1.08); }
+
+        #main {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #2a004a, #0d1a4d);
+            text-align: center;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+            z-index: 1;
+        }
+
+        #happy-holi {
+            font-size: clamp(2.2rem, 6vw, 3.8rem);
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 12px #ff66cc, 0 0 24px #66ffff, 0 0 36px #ffd700;
+            animation: disco-light 4s linear infinite, blink-light 1.4s ease-in-out infinite;
+            background: linear-gradient(90deg, #ff99cc, #99ffff, #ffcc66);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 300% 300%;
+            animation: disco-light 4s linear infinite;
+        }
+
+        #holi-img {
+            max-width: 82%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 0 24px rgba(255,102,204,0.4), 0 0 40px rgba(102,255,255,0.3);
+            animation: pulse-zoom 3s ease-in-out infinite, shadow-gradient 7s linear infinite;
+            margin: 0.8rem 0;
+        }
+
+        #greeting {
+            font-size: clamp(1.3rem, 4vw, 1.7rem);
+            margin: 1rem 0;
+            padding: 12px 24px;
+            background: rgba(0,0,0,0.45);
+            border-radius: 16px;
+            box-shadow: 0 0 20px #ffcc66;
+        }
+
+        #greeting span {
+            background: linear-gradient(90deg, #ff99cc, #99ffcc, #ffcc99, #cc99ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 400% 400%;
+            animation: color-change 6s linear infinite, gentle-zoom 2.5s ease-in-out infinite;
+        }
+
+        #name-input, #msg-input {
+            width: 82%;
+            max-width: 420px;
+            padding: 12px;
+            margin: 0.6rem 0;
+            background: rgba(0,0,0,0.65);
+            border: 2px solid #99ffcc;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            box-shadow: 0 0 12px #99ffcc;
+        }
+
+        #msg-input {
+            height: 70px;
+            resize: none;
+        }
+
+        .gift-button {
+            display: inline-block;
+            padding: 14px 32px;
+            margin: 1rem 0;
+            background: linear-gradient(45deg, #ffcc66, #ff99cc);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 0 22px #ffcc66;
+            animation: bounce-pulse 2.8s ease-in-out infinite;
+            font-size: 1.25rem;
+        }
+
+        .gift-button:hover { transform: scale(1.06); }
+
+        #share {
+            padding: 14px 32px;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.25rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #25D366;
+        }
+
+        #share::before { content: "📱 "; }
+
+        #effects {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes rainbow-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes zoom-in-out {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.04); }
+        }
+
+        @keyframes neon-glow {
+            from { box-shadow: 0 0 18px #ff66cc, 0 0 28px #66aaff; }
+            to   { box-shadow: 0 0 28px #66aaff, 0 0 38px #ffcc66; }
+        }
+
+        @keyframes disco-light {
+            0%,100% { text-shadow: 0 0 12px #ff66cc, 0 0 24px #66ffff, 0 0 36px #ffd700; }
+            33%     { text-shadow: 0 0 12px #66ffff, 0 0 24px #ffd700, 0 0 36px #ff66cc; }
+            66%     { text-shadow: 0 0 12px #ffd700, 0 0 24px #ff66cc, 0 0 36px #66ffff; }
+        }
+
+        @keyframes blink-light {
+            0%,100% { opacity: 1; }
+            50%     { opacity: 0.82; }
+        }
+
+        @keyframes pulse-zoom {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.025); }
+        }
+
+        @keyframes shadow-gradient {
+            0%   { box-shadow: 0 0 24px #ff66cc, 0 0 40px #66ffff; }
+            50%  { box-shadow: 0 0 24px #66ffff, 0 0 40px #ffcc66; }
+            100% { box-shadow: 0 0 24px #ffcc66, 0 0 40px #ff66cc; }
+        }
+
+        @keyframes color-change {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes gentle-zoom {
+            0%,100% { transform: scale(1); }
+            50%     { transform: scale(1.04); }
+        }
+
+        @keyframes bounce-pulse {
+            0%,100% { transform: translateY(0) scale(1); }
+            50%     { transform: translateY(-6px) scale(1.04); }
+        }
+
+        @media (max-width: 500px) {
+            #happy-holi { font-size: 2.4rem; }
+            #greeting   { font-size: 1.3rem; padding: 10px 16px; }
+            #holi-img   { max-width: 88%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="landing">
+        <h1>Special Holi message waiting for you</h1>
+        <button id="reveal">Click to Reveal</button>
+    </div>
+
+    <div id="main">
+        <h2 id="happy-holi">Happy Holi</h2>
+        <img src="Holi.gif" alt="Holi Celebration" id="holi-img">
+        <p id="greeting"><span id="name-span">Someone</span> ki taraf se: aapko Holi ki bahut bahut badhai</p>
+
+        <input type="text" id="name-input" placeholder="Enter your name">
+        <textarea id="msg-input" placeholder="Type your message"></textarea>
+
+        <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+        <a href="YOUR_AFFILIATE_LINK" target="_blank" class="gift-button">🎁 Special Holi Gifts 🎁 👇</a>
+
+        <button id="share">Share on WhatsApp</button>
+
+        <canvas id="effects"></canvas>
+    </div>
+
+    <audio id="music" src="Holi.mp3" loop></audio>
+
+    <script>
+        const landing    = document.getElementById('landing');
+        const main       = document.getElementById('main');
+        const music      = document.getElementById('music');
+        const reveal     = document.getElementById('reveal');
+        const nameSpan   = document.getElementById('name-span');
+        const nameInput  = document.getElementById('name-input');
+        const msgInput   = document.getElementById('msg-input');
+        const share      = document.getElementById('share');
+        const canvas     = document.getElementById('effects');
+        const ctx        = canvas.getContext('2d');
+
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // URL params
+        const params = new URLSearchParams(location.search);
+        let name = params.get('name') || 'Someone';
+        let msg  = params.get('msg')  || 'aapko Holi ki bahut bahut badhai';
+
+        nameInput.value = name;
+        msgInput.value  = msg;
+        updateGreeting();
+
+        nameInput.oninput = msgInput.oninput = updateGreeting;
+
+        function updateGreeting() {
+            name = nameInput.value.trim() || 'Someone';
+            msg  = msgInput.value.trim()  || 'aapko Holi ki bahut bahut badhai';
+            nameSpan.textContent = name;
+            document.getElementById('greeting').innerHTML =
+                `<span id="name-span">${name}</span> ki taraf se: ${msg}`;
+        }
+
+        reveal.onclick = () => {
+            landing.style.opacity = '0';
+            setTimeout(() => {
+                landing.style.display = 'none';
+                main.style.opacity = '1';
+                music.play().catch(()=>{});
+                initAudioAnalysis();
+            }, 1200);
+        };
+
+        share.onclick = () => {
+            const base = location.origin + location.pathname;
+            const url = `\( {base}?name= \){encodeURIComponent(name)}&msg=${encodeURIComponent(msg)}`;
+            const text = encodeURIComponent(`${name} ki taraf se: \( {msg}\n \){url}`);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        };
+
+        // ────────────────────────────────────────────────
+        // Audio reactive particles
+        // ────────────────────────────────────────────────
+        let audioCtx, analyser, dataArray;
+
+        function initAudioAnalysis() {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const source = audioCtx.createMediaElementSource(music);
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            source.connect(analyser);
+            analyser.connect(audioCtx.destination);
+            dataArray = new Uint8Array(analyser.frequencyBinCount);
+            requestAnimationFrame(animate);
+        }
+
+        const particles = [];
+        const softColors = ['#ffccdd', '#ccffea', '#fff0cc', '#e6ccff', '#ccffe6', '#ffd9cc', '#cce6ff'];
+
+        class Particle {
+            constructor(type) {
+                this.type = type;
+                this.x = Math.random() * canvas.width;
+                this.y = type === 'balloon' ? canvas.height + 30 : -30;
+                this.size = type === 'balloon'
+                    ? Math.random() * 14 + 10          // smaller balloons
+                    : Math.random() * 5 + 2;
+                this.speed = type === 'balloon'
+                    ? -(Math.random() * 0.7 + 0.3)     // slower drift
+                    : Math.random() * 1.8 + 0.8;
+                this.color = softColors[Math.floor(Math.random() * softColors.length)];
+                this.rotation = Math.random() * 360;
+                this.sway = Math.random() * 1.4 - 0.7;
+                this.alpha = type === 'balloon' ? 0.75 : 0.9;
+            }
+
+            update(beat) {
+                if (this.type === 'balloon') {
+                    this.y += this.speed - beat * 0.3;
+                    this.x += Math.sin(this.y * 0.02) * this.sway;
+                    this.alpha = 0.7 + Math.sin(Date.now() * 0.002) * 0.15;
+                } else {
+                    this.y += this.speed + beat * 1.5;
+                    this.x += Math.sin(this.y * 0.04) * this.sway;
+                    if (this.type === 'confetti') this.rotation += 4;
+                }
+
+                if ((this.type === 'balloon' && this.y < -50) ||
+                    (this.type !== 'balloon' && this.y > canvas.height + 50)) {
+                    this.y = this.type === 'balloon' ? canvas.height + 30 : -30;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowColor = this.color;
+                ctx.shadowBlur = 8;
+
+                if (this.type === 'balloon') {
+                    ctx.beginPath();
+                    ctx.ellipse(this.x, this.y, this.size, this.size * 1.25, 0, 0, Math.PI*2);
+                    ctx.fill();
+                } else if (this.type === 'confetti') {
+                    ctx.translate(this.x, this.y);
+                    ctx.rotate(this.rotation * Math.PI / 180);
+                    ctx.fillRect(-this.size/2, -this.size/4, this.size, this.size/2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        // Fewer balloons, more balanced mix
+        for (let i = 0; i < 8;  i++) particles.push(new Particle('balloon'));   // was higher
+        for (let i = 0; i < 18; i++) particles.push(new Particle('color'));
+        for (let i = 0; i < 20; i++) particles.push(new Particle('confetti'));
+        for (let i = 0; i < 14; i++) particles.push(new Particle('sparkle'));
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (analyser) {
+                analyser.getByteFrequencyData(dataArray);
+                const avg = dataArray.reduce((a,b)=>a+b,0) / dataArray.length;
+                const beat = avg / 255;
+
+                // Occasional burst on strong beat
+                if (beat > 0.42 && Math.random() < 0.08) {
+                    for (let i = 0; i < 4; i++) {
+                        particles.push(new Particle('confetti'));
+                        particles.push(new Particle('sparkle'));
+                    }
+                }
+
+                particles.forEach(p => {
+                    p.update(beat);
+                    p.draw();
+                });
+
+                // Keep particle count reasonable
+                if (particles.length > 80) particles.splice(0, particles.length - 80);
+            }
+
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
