@@ -289,15 +289,24 @@
             }, 1200);
         };
 
+        // ────────────────────────────────────────────────
+        // Fixed WhatsApp sharing – proper formatting + clickable link
+        // ────────────────────────────────────────────────
         share.onclick = () => {
-            const base = location.origin + location.pathname;
-            const url = `\( {base}?name= \){encodeURIComponent(name)}&msg=${encodeURIComponent(msg)}`;
-            const text = encodeURIComponent(`${name} ki taraf se: \( {msg}\n \){url}`);
-            window.open(`https://wa.me/?text=${text}`, '_blank');
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = `\( {baseUrl}?name= \){encodeURIComponent(name)}&msg=${encodeURIComponent(msg)}`;
+
+            // Message format – line breaks with %0A (WhatsApp recognizes it)
+            const waMessage = `\( {name} ki taraf se: \){'\n'}\( {msg} \){' \n\n'}Open here: ${shareUrl}`;
+
+            const encodedMessage = encodeURIComponent(waMessage);
+            const whatsappUrl = `https://wa.me/?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
         };
 
         // ────────────────────────────────────────────────
-        // Audio reactive particles
+        // Audio reactive particles (unchanged from previous version)
         // ────────────────────────────────────────────────
         let audioCtx, analyser, dataArray;
 
@@ -321,10 +330,10 @@
                 this.x = Math.random() * canvas.width;
                 this.y = type === 'balloon' ? canvas.height + 30 : -30;
                 this.size = type === 'balloon'
-                    ? Math.random() * 14 + 10          // smaller balloons
+                    ? Math.random() * 14 + 10
                     : Math.random() * 5 + 2;
                 this.speed = type === 'balloon'
-                    ? -(Math.random() * 0.7 + 0.3)     // slower drift
+                    ? -(Math.random() * 0.7 + 0.3)
                     : Math.random() * 1.8 + 0.8;
                 this.color = softColors[Math.floor(Math.random() * softColors.length)];
                 this.rotation = Math.random() * 360;
@@ -374,8 +383,7 @@
             }
         }
 
-        // Fewer balloons, more balanced mix
-        for (let i = 0; i < 8;  i++) particles.push(new Particle('balloon'));   // was higher
+        for (let i = 0; i < 8;  i++) particles.push(new Particle('balloon'));
         for (let i = 0; i < 18; i++) particles.push(new Particle('color'));
         for (let i = 0; i < 20; i++) particles.push(new Particle('confetti'));
         for (let i = 0; i < 14; i++) particles.push(new Particle('sparkle'));
@@ -388,7 +396,6 @@
                 const avg = dataArray.reduce((a,b)=>a+b,0) / dataArray.length;
                 const beat = avg / 255;
 
-                // Occasional burst on strong beat
                 if (beat > 0.42 && Math.random() < 0.08) {
                     for (let i = 0; i < 4; i++) {
                         particles.push(new Particle('confetti'));
@@ -401,7 +408,6 @@
                     p.draw();
                 });
 
-                // Keep particle count reasonable
                 if (particles.length > 80) particles.splice(0, particles.length - 80);
             }
 
